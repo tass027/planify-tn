@@ -73,6 +73,7 @@ export class CadeauxComponent {
     let cart = JSON.parse(localStorage.getItem('planifyCart') || '[]');
     cart.push(gift);
     localStorage.setItem('planifyCart', JSON.stringify(cart));
+    window.dispatchEvent(new Event('planify-update'));
     alert(`${gift.name} a été ajouté au panier !`);
   }
 }

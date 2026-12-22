@@ -65,18 +65,15 @@ Recommendations are driven by three filters.
 
 </div>
 
-<!-- TO COMPLETE: save the demo video as docs/demo.mp4 (the card above opens it on GitHub).
-     To play it directly inside this page instead, edit this README on github.com, drag the .mp4 into the editor
-     and keep the https://github.com/user-attachments/... link it generates on its own line. -->
-
 ## Screenshots
 
-<!-- TO COMPLETE: add screenshots of the interface in docs/ and display them here, e.g.
 <div align="center">
-<img src="docs/01-home.png" width="30%" alt="Home">
-<img src="docs/02-results.png" width="30%" alt="Recommendations">
+
+<img src="docs/01-home.jpg" width="49%" alt="Home page"> <img src="docs/02-gifts.jpg" width="49%" alt="Gift ideas with filters">
+
+<img src="docs/03-outings.jpg" width="49%" alt="Outings filtered by budget, group and type"> <img src="docs/04-bookings.jpg" width="49%" alt="Bookings calendar">
+
 </div>
--->
 
 ## My role
 
@@ -139,4 +136,4 @@ Open [http://localhost:4200](http://localhost:4200). The app reloads automatical
 
 ## Author
 
-**Tasnim Elmehrabi**, founder and developer · [GitHub](https://github.com/tass027) · [LinkedIn](https://www.linkedin.com/in/VOTRE-PROFIL)
+**Tasnim Elmehrabi**, founder and developer · [GitHub](https://github.com/tass027) · [LinkedIn](https://www.linkedin.com/in/tasnim-elmehrabi/)

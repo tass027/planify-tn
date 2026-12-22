@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ReservationService, Reservation } from '../services/reservation.service';
@@ -23,7 +23,9 @@ interface Evenement {
   templateUrl: './evenements.component.html',
   styleUrls: ['./evenements.component.css']
 })
-export class EvenementsComponent {
+export class EvenementsComponent implements OnInit, OnDestroy {
+  private carouselTimer?: ReturnType<typeof setInterval>;
+
   constructor(private reservationService: ReservationService) {}
 
   evenements: Evenement[] = [
@@ -165,11 +167,15 @@ Micro et bonne humeur garantis !`,
 
   // CAROUSEL AUTOMATIQUE
   startAutoCarousel() {
-    setInterval(() => {
+    this.carouselTimer = setInterval(() => {
       this.evenements.forEach(evt => {
         evt.currentImage = (evt.currentImage! + 1) % evt.images.length;
       });
     }, 4000);
+  }
+
+  ngOnDestroy() {
+    clearInterval(this.carouselTimer);
   }
 
   selectImage(evt: Evenement, index: number) { evt.currentImage = index; }

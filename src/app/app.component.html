@@ -12,7 +12,7 @@
       <button class="menu-toggle"
               aria-label="Ouvrir le menu"
               aria-controls="nav-menu"
-              aria-expanded="true"
+              [attr.aria-expanded]="isMenuOpen"
               (click)="toggleMenu()">
         <img src="assets/menu.png" alt="" aria-hidden="true" />
       </button>

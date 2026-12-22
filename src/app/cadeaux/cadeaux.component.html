@@ -38,7 +38,7 @@
     <label>
       Budget max :
       <select [(ngModel)]="selectedBudget">
-        <option value="">Tous</option>
+        <option [ngValue]="null">Tous</option>
         <option value="50">50 DT</option>
         <option value="100">100 DT</option>
         <option value="150">150 DT</option>

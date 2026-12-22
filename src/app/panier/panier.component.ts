@@ -31,6 +31,7 @@ export class PanierComponent {
   removeItem(index: number) {
     this.cart.splice(index, 1);
     localStorage.setItem('planifyCart', JSON.stringify(this.cart));
+    window.dispatchEvent(new Event('planify-update'));
   }
 
   get total() {
@@ -43,5 +44,6 @@ export class PanierComponent {
   clearCart() {
     this.cart = [];
     localStorage.removeItem('planifyCart');
+    window.dispatchEvent(new Event('planify-update'));
   }
 }

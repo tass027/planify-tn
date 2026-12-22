@@ -19,7 +19,7 @@ export class AccueilComponent implements AfterViewInit {
   userComment = '';
 
   feedbacks = [
-    { name: 'John Doe', avatar: 'assets/avatar1.png', comment: 'Great service!', emoji: '😃' },
+    { name: 'John Doe', avatar: '', comment: 'Great service!', emoji: '😃' },
     { name: 'Jane Smith', avatar: '', comment: 'Loved it!', emoji: '🙂' }
   ];
 

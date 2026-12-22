@@ -145,7 +145,8 @@ html, body {
   height: 28px;
 }
 
-.cart-btn .cart-count {
+.cart-btn .cart-count,
+.booking-btn .booking-count {
   position: absolute;
   top: -8px;
   right: -8px;

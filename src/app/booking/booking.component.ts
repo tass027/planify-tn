@@ -18,35 +18,53 @@ export class BookingComponent implements OnInit {
 
   calendar: CalendarDay[][] = [];
   reservations: Reservation[] = [];
+  shownMonth = { year: 0, month: 0 };
 
   constructor(private reservationService: ReservationService) {}
 
   ngOnInit(): void {
+    this.shownMonth = this.lastReservationMonth();
     this.initCalendar();
     this.loadReservations();
   }
 
+  /** Semaines complètes (lundi à dimanche) du mois affiché. */
   initCalendar(): void {
-    this.calendar = [
-      [
-        { date: '2025-09-01', events: [] },
-        { date: '2025-09-02', events: [] },
-        { date: '2025-09-03', events: [] },
-        { date: '2025-09-04', events: [] },
-        { date: '2025-09-05', events: [] },
-        { date: '2025-09-06', events: [] },
-        { date: '2025-09-07', events: [] },
-      ],
-      [
-        { date: '2025-09-08', events: [] },
-        { date: '2025-09-09', events: [] },
-        { date: '2025-09-10', events: [] },
-        { date: '2025-09-11', events: [] },
-        { date: '2025-09-12', events: [] },
-        { date: '2025-09-13', events: [] },
-        { date: '2025-09-14', events: [] },
-      ]
-    ];
+    const { year, month } = this.shownMonth;
+    const day = new Date(year, month, 1);
+    day.setDate(1 - (day.getDay() + 6) % 7);
+    this.calendar = [];
+    do {
+      const week: CalendarDay[] = [];
+      for (let i = 0; i < 7; i++) {
+        week.push({ date: this.toIsoDate(day), events: [] });
+        day.setDate(day.getDate() + 1);
+      }
+      this.calendar.push(week);
+    } while (day.getMonth() === month);
+  }
+
+  /** Mois de la dernière réservation, ou mois en cours. */
+  private lastReservationMonth(): { year: number; month: number } {
+    const last = this.reservationService.getReservations().at(-1);
+    const date = last ? new Date(last.date + 'T00:00') : new Date();
+    return { year: date.getFullYear(), month: date.getMonth() };
+  }
+
+  get monthLabel(): Date {
+    return new Date(this.shownMonth.year, this.shownMonth.month, 1);
+  }
+
+  changeMonth(step: number): void {
+    const date = new Date(this.shownMonth.year, this.shownMonth.month + step, 1);
+    this.shownMonth = { year: date.getFullYear(), month: date.getMonth() };
+    this.initCalendar();
+    this.loadReservations();
+  }
+
+  private toIsoDate(date: Date): string {
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
   }
 
   loadReservations(): void {

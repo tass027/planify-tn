@@ -20,10 +20,12 @@ export class AppComponent implements OnInit {
     ngOnInit() {
       this.updateCartCount();
       this.updateBookingCount();
-      window.addEventListener('storage', () => {
+      const refresh = () => {
         this.updateCartCount();
         this.updateBookingCount();
-      });
+      };
+      window.addEventListener('storage', refresh);        // autre onglet
+      window.addEventListener('planify-update', refresh); // cet onglet
     }
 
     updateBookingCount() {

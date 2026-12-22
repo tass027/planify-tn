@@ -2,6 +2,11 @@
 
 <div class="calendar-container">
   <h3>Calendrier des réservations</h3>
+  <div class="month-nav">
+    <button type="button" aria-label="Mois précédent" (click)="changeMonth(-1)">‹</button>
+    <strong>{{ monthLabel | date:'MMMM yyyy' }}</strong>
+    <button type="button" aria-label="Mois suivant" (click)="changeMonth(1)">›</button>
+  </div>
   <table class="calendar">
     <thead>
     <tr>
@@ -11,7 +16,7 @@
     <tbody>
     <tr *ngFor="let week of calendar">
       <td *ngFor="let day of week">
-        <div class="day-number">{{ day.date }}</div>
+        <div class="day-number">{{ day.date | date:'d' }}</div>
         <div class="events">
           <div *ngFor="let r of day.events" class="event-card">
             {{ r.titre }} ({{ r.participants }})
@@ -28,7 +33,7 @@
 <div *ngIf="reservations.length === 0">Aucune réservation pour le moment.</div>
 
 <div *ngFor="let r of reservations; let i = index" class="booking-card">
-  <strong>{{ r.titre }}</strong> - {{ r.date }} - Participants: {{ r.participants }} - Statut: {{ r.statut }}
+  <strong>{{ r.titre }}</strong> - {{ r.date | date:'dd/MM/yyyy' }} - Participants: {{ r.participants }} - Statut: {{ r.statut }}
   <br>Nom: {{ r.nom }} - Email: {{ r.email }}
   <button (click)="pay(i)" [disabled]="r.statut==='Payé'">Payer</button>
   <button (click)="cancel(i)" [disabled]="r.statut==='Annulé'">Annuler</button>
